@@ -1,0 +1,324 @@
+/* تصميم المعتمد الرقمي - نظام أخضر كامل */
+:root{
+  --brand-green:#10b981;
+  --brand-green-dark:#059669;
+  --brand-green-light:#d1fae5;
+  --text-dark:#111827;
+  --text-gray:#6b7280;
+  --bg-light:#f9fafb;
+}
+
+body{
+  background:#fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Cairo', 'Tajawal', sans-serif;
+  color: var(--text-dark);
+}
+
+/* Navbar */
+.navbar{
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.navbar-brand.brand{
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.navbar-brand.brand span{
+  color: var(--brand-green);
+}
+.nav-link{
+  color: var(--text-dark);
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+}
+.nav-link:hover{
+  color: var(--brand-green);
+}
+.dropdown-menu{
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+}
+.dropdown-item:hover{
+  background-color: var(--brand-green-light);
+  color: var(--brand-green-dark);
+}
+
+/* Buttons */
+.btn-primary{
+  background-color: var(--brand-green);
+  border-color: var(--brand-green);
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.625rem 1.5rem;
+}
+.btn-primary:hover{
+  background-color: var(--brand-green-dark);
+  border-color: var(--brand-green-dark);
+}
+.btn-outline-primary{
+  border-color: var(--brand-green);
+  color: var(--brand-green);
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.625rem 1.5rem;
+}
+.btn-outline-primary:hover{
+  background-color: var(--brand-green);
+  border-color: var(--brand-green);
+  color: #fff;
+}
+
+/* Hero Section */
+.hero-section{
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+  min-height: 500px;
+}
+.hero-section h1{
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+.hero-section .lead{
+  color: var(--text-gray);
+  font-size: 1.125rem;
+}
+.hero-section .hero-visual{
+  background: linear-gradient(135deg, #d1fae5, #ffffff);
+  height: 360px;
+  border-radius: 16px;
+  border: 1px solid #d1fae5;
+}
+
+/* Product Cards */
+.product-card{
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+.product-card:hover{
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.15);
+  transform: translateY(-4px);
+}
+.product-card .icon{
+  font-size: 2rem;
+  color: var(--brand-green);
+}
+.product-card h3{
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+/* Section Visuals */
+.section-visual{
+  background: linear-gradient(135deg, #d1fae5, #ffffff);
+  height: 320px;
+  border-radius: 16px;
+  border: 1px solid #d1fae5;
+}
+
+/* Stats */
+.stat-box{
+  background: #fff;
+  border: 1px solid #e5e7eb;
+}
+.stat-box .h4{
+  color: var(--brand-green);
+  font-weight: 700;
+}
+
+/* Lists */
+.list-unstyled .bi-check2-circle{
+  color: var(--brand-green);
+}
+
+/* Footer */
+footer{
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+footer a{
+  color: var(--text-gray);
+  transition: color 0.2s;
+}
+footer a:hover{
+  color: var(--brand-green);
+}
+
+/* Badges */
+.badge{
+  font-weight: 500;
+}
+
+/* Sections */
+section{
+  scroll-margin-top: 70px;
+}
+
+/* Pricing Cards */
+.pricing-card{
+  transition: all 0.3s ease;
+  border-radius: 12px;
+}
+.pricing-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.2) !important;
+}
+.pricing-card.border-success{
+  border-width: 2px !important;
+}
+
+/* Accordion */
+.accordion-button:not(.collapsed){
+  background-color: var(--brand-green-light);
+  color: var(--brand-green-dark);
+}
+.accordion-button:focus{
+  box-shadow: none;
+  border-color: var(--brand-green);
+}
+
+/* Blog Cards */
+.blog-card{
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.blog-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.15) !important;
+}
+.blog-card img{
+  height: 200px;
+  object-fit: cover;
+}
+.blog-card .stretched-link:hover{
+  color: var(--brand-green) !important;
+}
+
+/* Pagination */
+.pagination .page-link{
+  color: var(--brand-green);
+  border-color: #dee2e6;
+}
+.pagination .page-item.active .page-link{
+  background-color: var(--brand-green);
+  border-color: var(--brand-green);
+}
+
+/* POS Product Page */
+.pos-hero{
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+}
+.pos-hero-image img{
+  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+}
+.pos-feature-card{
+  transition: all 0.3s ease;
+  border-radius: 12px;
+}
+.pos-feature-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.15) !important;
+}
+.feature-icon{
+  transition: all 0.3s ease;
+}
+.pos-feature-card:hover .feature-icon{
+  transform: scale(1.1);
+}
+
+/* 🆕 New Sections Styles */
+
+/* How It Works Section */
+.how-it-works-card {
+  transition: all 0.3s ease;
+}
+
+.how-it-works-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15) !important;
+}
+
+.step-number {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--brand-green), var(--brand-green-dark));
+  color: white;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Why Us Section */
+#why-us .card {
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+#why-us .card:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Success Stories Section */
+.avatar-circle {
+  width: 50px;
+  height: 50px;
+  background: var(--brand-green-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+#success-stories .card {
+  transition: all 0.3s ease;
+}
+
+#success-stories .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Problems & Solutions Section */
+#problems .card {
+  transition: all 0.3s ease;
+}
+
+#problems .card:hover {
+  transform: translateY(-3px);
+}
+
+#problems .border-danger {
+  border-width: 2px !important;
+}
+
+#problems .border-success {
+  border-width: 2px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .step-number {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  
+  #why-us .card {
+    margin-bottom: 1rem;
+  }
+  
+  .avatar-circle {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+}

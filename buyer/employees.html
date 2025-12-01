@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموظفين - نظام إدارة المنشآت</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background: #f8f9fa; }
+        .sidebar { position: fixed; top: 0; right: 0; bottom: 0; width: 260px; background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%); color: white; padding: 0; z-index: 1000; box-shadow: -2px 0 10px rgba(0,0,0,0.1); }
+        .sidebar-header { padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar-header h3 { font-size: 20px; font-weight: 700; margin: 0; }
+        .sidebar-nav { padding: 20px 0; }
+        .sidebar-nav a { display: flex; align-items: center; padding: 12px 20px; color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.2s; }
+        .sidebar-nav a:hover, .sidebar-nav a.active { background: rgba(255,255,255,0.1); color: white; }
+        .sidebar-nav a i { width: 24px; margin-left: 12px; }
+        .main-content { margin-right: 260px; padding: 24px; }
+        
+        .employee-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .employee-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .employee-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .department-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .department-housekeeping { background: #dbeafe; color: #1e40af; }
+        .department-maintenance { background: #fef3c7; color: #92400e; }
+        .department-cleaning { background: #d1fae5; color: #065f46; }
+        .status-badge {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .status-active { background: #10b981; }
+        .status-inactive { background: #ef4444; }
+        
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="bi bi-building"></i> المعتمد الرقمي</h3>
+            <small>إدارة الموظفين</small>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-speedometer2"></i> الرئيسية</a>
+            <a href="/predictions"><i class="bi bi-graph-up-arrow"></i> التنبؤ الذكي</a>
+            <a href="/marketplace"><i class="bi bi-shop"></i> المتجر</a>
+            <a href="/orders"><i class="bi bi-cart-check"></i> الطلبات</a>
+            <a href="/inventory"><i class="bi bi-box-seam"></i> المخزون</a>
+            <a href="/rooms"><i class="bi bi-door-open"></i> الغرف</a>
+            <a href="/employees" class="active"><i class="bi bi-people"></i> الموظفين</a>
+            <a href="/analytics"><i class="bi bi-bar-chart"></i> التحليلات</a>
+            <a href="/settings"><i class="bi bi-gear"></i> الإعدادات</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2><i class="bi bi-people text-primary"></i> الموظفين</h2>
+                <p class="text-muted">إدارة بيانات الموظفين ومتابعة نشاطهم</p>
+            </div>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+                <i class="bi bi-plus-circle"></i> إضافة موظف
+            </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 id="totalEmployees" class="text-primary mb-0">0</h3>
+                            <small class="text-muted">إجمالي الموظفين</small>
+                        </div>
+                        <i class="bi bi-people" style="font-size: 32px; color: #667eea;"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 id="activeEmployees" class="text-success mb-0">0</h3>
+                            <small class="text-muted">نشط</small>
+                        </div>
+                        <i class="bi bi-person-check" style="font-size: 32px; color: #10b981;"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 id="housekeepingCount" class="mb-0">0</h3>
+                            <small class="text-muted">عمال الغرف</small>
+                        </div>
+                        <i class="bi bi-door-open" style="font-size: 32px; color: #3b82f6;"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 id="maintenanceCount" class="mb-0">0</h3>
+                            <small class="text-muted">الصيانة</small>
+                        </div>
+                        <i class="bi bi-tools" style="font-size: 32px; color: #f59e0b;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" id="searchInput" placeholder="🔍 بحث بالاسم أو الرقم...">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="departmentFilter" onchange="loadEmployees()">
+                            <option value="">جميع الأقسام</option>
+                            <option value="housekeeping">عمال الغرف</option>
+                            <option value="maintenance">الصيانة</option>
+                            <option value="cleaning">النظافة</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="statusFilter" onchange="loadEmployees()">
+                            <option value="">جميع الحالات</option>
+                            <option value="true">نشط</option>
+                            <option value="false">غير نشط</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                            <i class="bi bi-arrow-clockwise"></i> إعادة تعيين
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employees List -->
+        <div id="employeesList">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">جاري التحميل...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div class="modal fade" id="addEmployeeModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-person-plus"></i> إضافة موظف جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addEmployeeForm">
+                        <div class="mb-3">
+                            <label class="form-label">الاسم</label>
+                            <input type="text" class="form-control" id="employeeName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رقم الموظف</label>
+                            <input type="text" class="form-control" id="employeeNumber" placeholder="EMP001" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">القسم</label>
+                            <select class="form-select" id="employeeDepartment" required>
+                                <option value="">اختر القسم</option>
+                                <option value="housekeeping">عمال الغرف</option>
+                                <option value="maintenance">الصيانة</option>
+                                <option value="cleaning">النظافة</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">المسمى الوظيفي</label>
+                            <input type="text" class="form-control" id="employeePosition" placeholder="عامل غرف">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رقم الجوال</label>
+                            <input type="tel" class="form-control" id="employeePhone" placeholder="05xxxxxxxx">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="addEmployee()">
+                        <i class="bi bi-check-circle"></i> إضافة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Details Modal -->
+    <div class="modal fade" id="employeeDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-person-badge"></i> بيانات الموظف</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="employeeDetailsContent">
+                    <!-- سيتم ملؤها ديناميكياً -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = '/api/employees';
+        const token = localStorage.getItem('token');
+
+        // تحميل الموظفين
+        async function loadEmployees() {
+            try {
+                const department = document.getElementById('departmentFilter').value;
+                const status = document.getElementById('statusFilter').value;
+                
+                let url = API_BASE;
+                const params = [];
+                if (department) params.push(`department=${department}`);
+                if (status) params.push(`is_active=${status}`);
+                if (params.length) url += '?' + params.join('&');
+
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    displayEmployees(data.data.employees);
+                    updateStats(data.data);
+                } else {
+                    // إذا كان الخطأ 422 (Unauthorized)
+                    if (response.status === 422 || response.status === 401) {
+                        showError('يجب تسجيل الدخول أولاً');
+                        setTimeout(() => {
+                            window.location.href = '/login';
+                        }, 2000);
+                    } else {
+                        showError(data.message || 'حدث خطأ في تحميل البيانات');
+                    }
+                    displayEmployees([]);
+                }
+            } catch (error) {
+                console.error('Error loading employees:', error);
+                showError('حدث خطأ في الاتصال بالسيرفر');
+                displayEmployees([]);
+            }
+        }
+
+        // عرض الموظفين
+        function displayEmployees(employees) {
+            const container = document.getElementById('employeesList');
+            
+            if (!employees || employees.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="bi bi-people" style="font-size: 64px; color: #d1d5db;"></i>
+                        <p class="mt-3 text-muted">لا يوجد موظفين</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = employees.map(emp => `
+                <div class="employee-card">
+                    <div class="d-flex align-items-center">
+                        <div class="employee-avatar me-3">
+                            ${emp.name.charAt(0)}
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex align-items-center mb-1">
+                                <h5 class="mb-0 me-2">${emp.name}</h5>
+                                <span class="status-badge status-${emp.is_active ? 'active' : 'inactive'} me-2"></span>
+                                <span class="department-badge department-${emp.department}">
+                                    ${getDepartmentName(emp.department)}
+                                </span>
+                            </div>
+                            <div class="text-muted small">
+                                <i class="bi bi-card-text"></i> ${emp.employee_number}
+                                <span class="mx-2">•</span>
+                                <i class="bi bi-briefcase"></i> ${emp.position || 'غير محدد'}
+                                ${emp.phone ? `<span class="mx-2">•</span><i class="bi bi-phone"></i> ${emp.phone}` : ''}
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary" onclick="showEmployeeDetails(${emp.id})">
+                                <i class="bi bi-eye"></i> التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // تحديث الإحصائيات
+        function updateStats(data) {
+            document.getElementById('totalEmployees').textContent = data.total || 0;
+            document.getElementById('activeEmployees').textContent = data.employees.filter(e => e.is_active).length;
+            document.getElementById('housekeepingCount').textContent = data.employees.filter(e => e.department === 'housekeeping').length;
+            document.getElementById('maintenanceCount').textContent = data.employees.filter(e => e.department === 'maintenance').length;
+        }
+
+        // إضافة موظف
+        async function addEmployee() {
+            const data = {
+                name: document.getElementById('employeeName').value,
+                employee_number: document.getElementById('employeeNumber').value,
+                department: document.getElementById('employeeDepartment').value,
+                position: document.getElementById('employeePosition').value,
+                phone: document.getElementById('employeePhone').value,
+                is_active: true
+            };
+
+            try {
+                const response = await fetch(API_BASE, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    bootstrap.Modal.getInstance(document.getElementById('addEmployeeModal')).hide();
+                    document.getElementById('addEmployeeForm').reset();
+                    loadEmployees();
+                    showSuccess('تم إضافة الموظف بنجاح');
+                } else {
+                    showError(result.message);
+                }
+            } catch (error) {
+                console.error('Error adding employee:', error);
+                showError('حدث خطأ في إضافة الموظف');
+            }
+        }
+
+        // عرض تفاصيل الموظف
+        async function showEmployeeDetails(id) {
+            try {
+                const response = await fetch(`${API_BASE}/${id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    const emp = data.data.employee;
+                    const activity = data.data.activity || [];
+                    
+                    document.getElementById('employeeDetailsContent').innerHTML = `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>المعلومات الشخصية</h6>
+                                <table class="table table-sm">
+                                    <tr><td><strong>الاسم:</strong></td><td>${emp.name}</td></tr>
+                                    <tr><td><strong>رقم الموظف:</strong></td><td>${emp.employee_number}</td></tr>
+                                    <tr><td><strong>القسم:</strong></td><td>${getDepartmentName(emp.department)}</td></tr>
+                                    <tr><td><strong>المسمى:</strong></td><td>${emp.position || '-'}</td></tr>
+                                    <tr><td><strong>الجوال:</strong></td><td>${emp.phone || '-'}</td></tr>
+                                    <tr><td><strong>الحالة:</strong></td><td>
+                                        <span class="badge bg-${emp.is_active ? 'success' : 'danger'}">
+                                            ${emp.is_active ? 'نشط' : 'غير نشط'}
+                                        </span>
+                                    </td></tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>آخر النشاطات (${activity.length})</h6>
+                                <div class="list-group">
+                                    ${activity.slice(0, 5).map(act => `
+                                        <div class="list-group-item">
+                                            <small class="text-muted">${new Date(act.created_at).toLocaleDateString('ar-SA')}</small>
+                                            <br>
+                                            غرفة ${act.room_number} - ${act.product_name}
+                                        </div>
+                                    `).join('') || '<p class="text-muted">لا توجد نشاطات</p>'}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    new bootstrap.Modal(document.getElementById('employeeDetailsModal')).show();
+                }
+            } catch (error) {
+                console.error('Error loading employee details:', error);
+                showError('حدث خطأ في تحميل التفاصيل');
+            }
+        }
+
+        // الدوال المساعدة
+        function getDepartmentName(dept) {
+            const names = {
+                'housekeeping': 'عمال الغرف',
+                'maintenance': 'الصيانة',
+                'cleaning': 'النظافة'
+            };
+            return names[dept] || dept;
+        }
+
+        function resetFilters() {
+            document.getElementById('departmentFilter').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('searchInput').value = '';
+            loadEmployees();
+        }
+
+        function showSuccess(message) {
+            alert(message);
+        }
+
+        function showError(message) {
+            alert('خطأ: ' + message);
+        }
+
+        // البحث
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const search = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.employee-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(search) ? '' : 'none';
+            });
+        });
+
+        // تحميل البيانات عند فتح الصفحة
+        loadEmployees();
+    </script>
+</body>
+</html>

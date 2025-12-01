@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتجر - المعتمد الرقمي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 260px;
+            background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 0;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-nav a i {
+            width: 24px;
+            margin-left: 12px;
+        }
+
+        .main-content {
+            margin-right: 260px;
+            padding: 24px;
+        }
+
+        /* Supplier Cards */
+        .supplier-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .supplier-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .supplier-logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .supplier-rating {
+            color: #f59e0b;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 350px;
+            background: white;
+            box-shadow: -2px 0 16px rgba(0, 0, 0, 0.1);
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+            z-index: 1001;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item {
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cart-footer {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 20px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        /* Tabs */
+        .nav-tabs .nav-link {
+            color: #6b7280;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: #1e40af;
+            border-bottom-color: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="bi bi-building"></i> المعتمد الرقمي</h3>
+            <small>المتجر</small>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-speedometer2"></i> الرئيسية</a>
+            <a href="/predictions"><i class="bi bi-graph-up-arrow"></i> التنبؤ الذكي</a>
+            <a href="/marketplace" class="active"><i class="bi bi-shop"></i> المتجر</a>
+            <a href="/orders"><i class="bi bi-cart-check"></i> الطلبات</a>
+            <a href="/inventory"><i class="bi bi-box-seam"></i> المخزون</a>
+            <a href="/rooms"><i class="bi bi-door-open"></i> الغرف</a>
+            <a href="/employees"><i class="bi bi-people"></i> الموظفين</a>
+            <a href="/analytics"><i class="bi bi-bar-chart"></i> التحليلات</a>
+            <a href="/settings"><i class="bi bi-gear"></i> الإعدادات</a>
+        </nav>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h5 class="mb-0"><i class="bi bi-cart3"></i> سلة المشتريات</h5>
+            <button class="btn-close" onclick="toggleCart()"></button>
+        </div>
+        <div id="cartItems">
+            <div class="text-center py-5">
+                <i class="bi bi-cart-x" style="font-size: 48px; color: #d1d5db;"></i>
+                <p class="mt-3 text-muted">السلة فارغة</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="d-flex justify-content-between mb-3">
+                <strong>الإجمالي:</strong>
+                <strong id="cartTotal" style="color: #1e40af; font-size: 20px;">0 ريال</strong>
+            </div>
+            <button class="btn btn-primary w-100" onclick="checkout()">
+                <i class="bi bi-check-circle"></i> إتمام الطلب
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2><i class="bi bi-shop text-primary"></i> المتجر</h2>
+                <p class="text-muted">اطلب من الموردين المعتمدين</p>
+            </div>
+            <button class="btn btn-primary position-relative" onclick="toggleCart()">
+                <i class="bi bi-cart3"></i> السلة
+                <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger"
+                    id="cartBadge">0</span>
+            </button>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-4" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="suppliers-tab" data-bs-toggle="tab" data-bs-target="#suppliers"
+                    type="button">
+                    <i class="bi bi-building"></i> الموردين
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="products-tab" data-bs-toggle="tab" data-bs-target="#products"
+                    type="button">
+                    <i class="bi bi-box"></i> جميع المنتجات
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Suppliers Tab -->
+            <div class="tab-pane fade show active" id="suppliers" role="tabpanel">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="ابحث عن مورد..." id="supplierSearch">
+                    </div>
+                </div>
+                <div id="suppliersList">
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary"></div>
+                        <p class="mt-3">جاري تحميل الموردين...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div class="tab-pane fade" id="products" role="tabpanel">
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="ابحث عن منتج..." id="productSearch">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="categoryFilter">
+                            <option value="">جميع الفئات</option>
+                            <option value="cleaning">منظفات</option>
+                            <option value="toiletries">مستلزمات حمام</option>
+                            <option value="linens">منسوجات</option>
+                            <option value="food">مواد غذائية</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row" id="productsList">
+                    <div class="col-12 text-center py-5">
+                        <div class="spinner-border text-primary"></div>
+                        <p class="mt-3">جاري تحميل المنتجات...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supplier Modal -->
+    <div class="modal fade" id="supplierModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="supplierModalTitle">منتجات المورد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row" id="supplierProducts">
+                        <div class="col-12 text-center py-5">
+                            <div class="spinner-border text-primary"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let cart = [];
+
+        // التحقق من تسجيل الدخول
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = '/login';
+                return false;
+            }
+            return token;
+        }
+
+        // تحميل الموردين
+        async function loadSuppliers() {
+            const token = checkAuth();
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5003/api/marketplace/suppliers', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.status === 401 || response.status === 422) {
+                    localStorage.removeItem('token');
+                    window.location.href = '/login';
+                    return;
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    displaySuppliers(result.suppliers);
+                } else {
+                    console.error('Failed to load suppliers:', result.message);
+                    document.getElementById('suppliersList').innerHTML = `<div class="alert alert-danger">فشل تحميل الموردين: ${result.message}</div>`;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('suppliersList').innerHTML = '<div class="alert alert-danger">حدث خطأ في الاتصال</div>';
+            }
+        }
+
+        function displaySuppliers(suppliers) {
+            const html = suppliers.map(supplier => `
+                <div class="supplier-card" onclick="showSupplierProducts(${supplier.id}, '${supplier.company_name}')">
+                    <div class="d-flex align-items-center">
+                        <div class="supplier-logo">${supplier.company_name.charAt(0)}</div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="mb-1">${supplier.company_name}</h5>
+                            <div class="supplier-rating">
+                                ${'⭐'.repeat(Math.round(supplier.rating || 0))}
+                                <span class="text-muted">(${supplier.rating || 0})</span>
+                            </div>
+                            <small class="text-muted">${supplier.product_count || 0} منتج</small>
+                        </div>
+                        <i class="bi bi-chevron-left text-muted"></i>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('suppliersList').innerHTML = html || '<div class="alert alert-info">لا يوجد موردين</div>';
+        }
+
+        // تحميل جميع المنتجات
+        async function loadAllProducts() {
+            const token = checkAuth();
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5003/api/marketplace/products', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.status === 401 || response.status === 422) {
+                    localStorage.removeItem('token');
+                    window.location.href = '/login';
+                    return;
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    displayProducts(result.products, 'productsList');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // عرض منتجات مورد
+        async function showSupplierProducts(supplierId, supplierName) {
+            const token = checkAuth();
+            if (!token) return;
+
+            try {
+                const response = await fetch(`http://127.0.0.1:5003/api/marketplace/supplier/${supplierId}/products`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.status === 401 || response.status === 422) {
+                    localStorage.removeItem('token');
+                    window.location.href = '/login';
+                    return;
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('supplierModalTitle').textContent = `منتجات ${supplierName}`;
+                    displayProducts(result.products, 'supplierProducts');
+                    new bootstrap.Modal(document.getElementById('supplierModal')).show();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayProducts(products, containerId) {
+            const html = products.map(product => `
+                <div class="col-md-3 mb-3">
+                    <div class="product-card">
+                        <div class="product-image">${getProductIcon(product.name)}</div>
+                        <h6 class="mb-1">${product.name}</h6>
+                        <small class="text-muted">${product.supplier_name || ''}</small>
+                        <div class="product-price mt-2">${product.price} ريال</div>
+                        <button class="btn btn-primary btn-sm w-100 mt-2" onclick="addToCart(${product.id}, '${product.name}', ${product.price})">
+                            <i class="bi bi-cart-plus"></i> أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById(containerId).innerHTML = html || '<div class="col-12 alert alert-info">لا توجد منتجات</div>';
+        }
+
+        function getProductIcon(name) {
+            const lower = (name || '').toLowerCase();
+            if (lower.includes('منظف')) return '🧹';
+            if (lower.includes('صابون') || lower.includes('شامبو')) return '🧴';
+            if (lower.includes('منشفة')) return '🛁';
+            if (lower.includes('ورق')) return '🧻';
+            return '📦';
+        }
+
+        // إضافة للسلة
+        async function addToCart(productId, productName, price) {
+            const token = checkAuth();
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5003/api/marketplace/cart/add', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ product_id: productId, quantity: 1 })
+                });
+
+                if (response.status === 401 || response.status === 422) {
+                    localStorage.removeItem('token');
+                    window.location.href = '/login';
+                    return;
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    loadCart();
+                    showToast('تم إضافة المنتج للسلة');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // تحميل السلة
+        async function loadCart() {
+            const token = checkAuth();
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5003/api/marketplace/cart', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.status === 401 || response.status === 422) {
+                    localStorage.removeItem('token');
+                    window.location.href = '/login';
+                    return;
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    displayCart(result.cart_items, result.total);
+                    document.getElementById('cartBadge').textContent = result.count;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayCart(items, total) {
+            if (!items || items.length === 0) {
+                document.getElementById('cartItems').innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="bi bi-cart-x" style="font-size: 48px; color: #d1d5db;"></i>
+                        <p class="mt-3 text-muted">السلة فارغة</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = items.map(item => `
+                <div class="cart-item">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <strong>${item.product_name}</strong><br>
+                            <small class="text-muted">${item.supplier_name}</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(${item.id})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-secondary" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                            <button class="btn btn-outline-secondary" disabled>${item.quantity}</button>
+                            <button class="btn btn-outline-secondary" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                        </div>
+                        <strong>${item.total} ريال</strong>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('cartItems').innerHTML = html;
+            document.getElementById('cartTotal').textContent = total.toFixed(2) + ' ريال';
+        }
+
+        async function updateQuantity(itemId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(itemId);
+                return;
+            }
+
+            const token = checkAuth();
+            if (!token) return;
+
+            try {
+                await fetch(`http://127.0.0.1:5003/api/marketplace/cart/update/${itemId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ quantity: newQuantity })
+                });
+                loadCart();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function removeFromCart(itemId) {
+            const token = checkAuth();
+            if (!token) return;
+
+            try {
+                await fetch(`http://127.0.0.1:5003/api/marketplace/cart/remove/${itemId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                loadCart();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+        }
+
+        async function checkout() {
+            if (!confirm('هل تريد إتمام الطلب؟')) return;
+
+            const token = checkAuth();
+            if (!token) return;
+
+            try {
+                const response = await fetch('http://127.0.0.1:5003/api/marketplace/cart/checkout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({})
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('تم إنشاء الطلب بنجاح!');
+                    loadCart();
+                    toggleCart();
+                    window.location.href = '/orders';
+                } else {
+                    alert('خطأ: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('حدث خطأ في إتمام الطلب');
+            }
+        }
+
+        function showToast(message) {
+            alert(message); // يمكن استبداله بـ toast library
+        }
+
+        // تحميل عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', function () {
+            loadSuppliers();
+            loadCart();
+        });
+
+        // تحميل المنتجات عند الضغط على التبويب
+        document.getElementById('products-tab').addEventListener('click', function () {
+            if (document.getElementById('productsList').children.length === 1) {
+                loadAllProducts();
+            }
+        });
+    </script>
+</body>
+
+</html>

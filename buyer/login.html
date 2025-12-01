@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - نظام إدارة المنشآت</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .login-left {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-right {
+            padding: 60px 40px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+        }
+
+        .btn-login:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            transition: all 0.3s;
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="row g-0">
+                <!-- القسم الأيسر - المعلومات -->
+                <div class="col-md-5 login-left d-none d-md-block">
+                    <div class="text-center">
+                        <i class="bi bi-building logo"></i>
+                        <h2 class="mb-3">نظام إدارة المنشآت</h2>
+                        <p class="lead mb-4">منصة متكاملة لإدارة الفنادق والمرافق</p>
+                        <div class="features">
+                            <div class="mb-3">
+                                <i class="bi bi-check-circle me-2"></i>
+                                إدارة المخزون والطلبات
+                            </div>
+                            <div class="mb-3">
+                                <i class="bi bi-check-circle me-2"></i>
+                                تتبع استهلاك الغرف
+                            </div>
+                            <div class="mb-3">
+                                <i class="bi bi-check-circle me-2"></i>
+                                إدارة الموظفين
+                            </div>
+                            <div class="mb-3">
+                                <i class="bi bi-check-circle me-2"></i>
+                                تقارير وتحليلات ذكية
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- القسم الأيمن - النموذج -->
+                <div class="col-md-7 login-right">
+                    <h3 class="mb-4">مرحباً بعودتك</h3>
+                    <p class="text-muted mb-4">سجل دخولك للوصول إلى لوحة التحكم</p>
+
+                    <!-- رسالة التنبيه -->
+                    <div id="alertContainer"></div>
+
+                    <!-- نموذج تسجيل الدخول -->
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">البريد الإلكتروني</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="hotel@test.com" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">كلمة المرور</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="password" name="password"
+                                    placeholder="••••••••" required>
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                تذكرني
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-login w-100">
+                            <span id="loginText">تسجيل الدخول</span>
+                            <span id="loginSpinner" class="spinner-border spinner-border-sm d-none" role="status">
+                                <span class="visually-hidden">جاري التحميل...</span>
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- بيانات تجريبية -->
+                    <div class="alert alert-info mt-4" role="alert">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>للاختبار:</strong>
+                        <br>
+                        البريد: <code>hotel@test.com</code>
+                        <br>
+                        كلمة المرور: <code>123456</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // إظهار/إخفاء كلمة المرور
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        });
+
+        // معالجة تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginText = document.getElementById('loginText');
+            const loginSpinner = document.getElementById('loginSpinner');
+            const submitBtn = this.querySelector('button[type="submit"]');
+
+            // إظهار التحميل
+            loginText.classList.add('d-none');
+            loginSpinner.classList.remove('d-none');
+            submitBtn.disabled = true;
+
+            console.log('Attempting login with:', { username: email });
+
+            try {
+                // محاولة تسجيل الدخول بالبريد الإلكتروني
+                const response = await fetch('http://127.0.0.1:5003/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: email,  // سنحاول بالبريد أولاً
+                        password: password
+                    })
+                });
+
+                console.log('Response status:', response.status);
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                if (data.success) {
+                    // حفظ التوكن
+                    localStorage.setItem('token', data.data.access_token);
+                    localStorage.setItem('user', JSON.stringify(data.data.user));
+
+                    console.log('Token saved:', data.data.access_token);
+                    console.log('User saved:', data.data.user);
+
+                    // رسالة نجاح
+                    showAlert('success', 'تم تسجيل الدخول بنجاح! جاري التحويل...');
+
+                    // التحويل حسب الدور
+                    setTimeout(() => {
+                        const role = data.data.user.role;
+                        if (role === 'buyer') {
+                            window.location.href = '/';
+                        } else if (role === 'admin') {
+                            window.location.href = 'http://127.0.0.1:5001/';
+                        } else if (role === 'vendor') {
+                            window.location.href = 'http://127.0.0.1:5002/';
+                        } else {
+                            window.location.href = '/';
+                        }
+                    }, 1000);
+                } else {
+                    console.error('Login failed:', data.message);
+                    showAlert('danger', data.message || 'فشل تسجيل الدخول');
+                    loginText.classList.remove('d-none');
+                    loginSpinner.classList.add('d-none');
+                    submitBtn.disabled = false;
+                }
+
+            } catch (error) {
+                console.error('خطأ في تسجيل الدخول:', error);
+                showAlert('danger', 'حدث خطأ في الاتصال. يرجى المحاولة لاحقاً');
+                loginText.classList.remove('d-none');
+                loginSpinner.classList.add('d-none');
+                submitBtn.disabled = false;
+            }
+        });
+
+        // دالة لإظهار التنبيهات
+        function showAlert(type, message) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+
+            // إخفاء التنبيه بعد 5 ثواني
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        // التحقق من وجود توكن سابق
+        const token = localStorage.getItem('token');
+        if (token) {
+            // محاولة التحقق من صلاحية التوكن
+            fetch('/api/auth/me', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // التوكن صالح، التحويل مباشرة
+                        window.location.href = '/';
+                    }
+                })
+                .catch(() => {
+                    // التوكن غير صالح، الاستمرار في صفحة تسجيل الدخول
+                });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سجل كمورد - المعتمد الرقمي</title>
+  <meta name="description"
+    content="منصة سعودية رقمية تربط المورّدين بالمنشآت الخدمية (فنادق، مستشفيات، مراكز تجارية) - نظام ذكي مدعوم بالـ AI للتنبؤ بالاحتياج وتقليل الهدر.">
+
+  <!-- Bootstrap 5 RTL (via CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="static/img/logo.png">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="static/css/styles.css">
+
+  <!-- Google Analytics (Placeholder) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "المعتمد الرقمي",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "SAR"
+    },
+    "description": "منصة سعودية رقمية تربط المورّدين بالمنشآت الخدمية - نظام ذكي مدعوم بالـ AI للتنبؤ بالاحتياج وتقليل الهدر."
+  }
+  </script>
+
+  
+<style>
+/* Hero Section */
+.vendor-hero {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.vendor-hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.vendor-hero p {
+  font-size: 1.25rem;
+  opacity: 0.95;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+
+.vendor-hero .cta-box {
+  background: white;
+  color: #111827;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: 2rem auto 0;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.vendor-hero .cta-box h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #059669;
+}
+
+/* Benefits Section */
+.benefits-section {
+  padding: 80px 0;
+  background: #f9fafb;
+}
+
+.benefit-card {
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  height: 100%;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid #e5e7eb;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+}
+
+.benefit-card img {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1.5rem;
+  object-fit: contain;
+}
+
+.benefit-card h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+.benefit-card p {
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* How It Works Section */
+.how-it-works {
+  padding: 80px 0;
+  background: white;
+}
+
+.step-card {
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.step-card img {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 1.5rem;
+}
+
+.step-card h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #111827;
+}
+
+.step-card p {
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.step-number {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #10b981;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* Testimonial Section */
+.testimonial-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+}
+
+.testimonial-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  height: 100%;
+}
+
+.testimonial-card .quote {
+  font-size: 3rem;
+  color: #10b981;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.testimonial-card p {
+  font-size: 1.05rem;
+  color: #374151;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.testimonial-card .author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.testimonial-card .author img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-card .author-info strong {
+  display: block;
+  color: #111827;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-card .author-info small {
+  color: #6b7280;
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.accordion-button {
+  font-weight: 600;
+  color: #111827;
+  font-size: 1.05rem;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #f0fdf4;
+  color: #059669;
+}
+
+.accordion-body {
+  color: #4b5563;
+  line-height: 1.7;
+}
+
+/* CTA Section */
+.final-cta {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: white;
+  text-align: center;
+}
+
+.final-cta h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.final-cta p {
+  font-size: 1.25rem;
+  opacity: 0.95;
+  margin-bottom: 2rem;
+}
+
+/* Form Styling */
+.form-control:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+}
+
+.btn-success {
+  background-color: #10b981;
+  border-color: #10b981;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.btn-success:hover {
+  background-color: #059669;
+  border-color: #059669;
+}
+
+.btn-outline-light:hover {
+  background-color: white;
+  color: #10b981;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .vendor-hero h1 {
+    font-size: 2rem;
+  }
+  
+  .vendor-hero p {
+    font-size: 1rem;
+  }
+  
+  .final-cta h2 {
+    font-size: 1.75rem;
+  }
+}
+</style>
+
+</head>
+
+<body>
+  <header class="border-bottom bg-white sticky-top">
+    <nav class="navbar navbar-expand-lg container-fluid px-lg-5 py-3">
+      <a class="navbar-brand me-5" href="index.html">
+        <img src="static/img/logo.png" alt="المعتمد الرقمي" height="50">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav"
+        aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+
+          
+          <!-- Fallback if no menu items -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              خدماتنا
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="digital-menu-ar.html">📦 سوق المستلزمات المعتمد</a></li>
+              <li><a class="dropdown-item" href="order-and-pay-ar.html">🛒 إدارة المخزون والطلبات</a></li>
+              <li><a class="dropdown-item" href="ai-forecasting-ar.html">🤖 التنبؤ بالاحتياج (AI)</a></li>
+              <li><a class="dropdown-item" href="analytics-ar.html">📊 التحليلات والتقارير</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="price-ar.html">الباقات والأسعار</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog-ar.html">المدونة</a></li>
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              تسجيل الدخول
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="buyer/index.html">🏢 دخول المنشآت (Buyers)</a></li>
+              <li><a class="dropdown-item" href="vendor/index.html">📦 دخول الموردين (Vendors)</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="admin/index.html">🔧 لوحة الإدارة (Admin)</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <a class="btn btn-outline-primary" href="#contact">تواصل معنا</a>
+          <a class="btn btn-outline-success" href="form-ar.html">
+            <i class="bi bi-shop"></i> سجّل كمورد
+          </a>
+          <a class="btn btn-primary" href="facility-register.html">
+            <i class="bi bi-building"></i> سجّل منشأتك
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4">
+    <div class="container">
+      
+      
+      
+    </div>
+    
+<!-- Hero Section -->
+<section class="vendor-hero">
+  <div class="container">
+    <h1>ابدأ رحلتك نحو النجاح معنا!</h1>
+    <p>انضم إلى المعتمد الرقمي لتعزيز نشاط مشروعك التجاري من خلال الوصول السهل إلى آلاف المنشآت، زيادة مبيعاتك، وتنمية أعمالك عبر منصة ذكية - قصة نجاحك تبدأ هنا.</p>
+    
+    <div class="cta-box">
+      <h3>هل أنت مستعد لتنمية أعمالك؟</h3>
+      <a href="#register-form" class="btn btn-success btn-lg w-100">
+        <i class="bi bi-rocket-takeoff"></i> سجّل الآن مجاناً
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="h1 fw-bold mb-3">ماذا يعني أن تكون شريكًا معنا؟</h2>
+      <p class="lead text-muted">نوفر لك كل ما تحتاجه لتنمية أعمالك وزيادة أرباحك</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <div class="benefit-card">
+          <div class="mb-3">
+            <i class="bi bi-people-fill text-success" style="font-size: 4rem;"></i>
+          </div>
+          <h4>عملاء أكثر، أرباح أكبر</h4>
+          <p>لدينا أكثر من 250+ منشأة خدمية تبحث عن منتجاتك. سنساعدك في الوصول إليهم وتوصيل طلباتهم بأسرع وقت ممكن.</p>
+        </div>
+      </div>
+      
+      <div class="col-12 col-md-4">
+        <div class="benefit-card">
+          <div class="mb-3">
+            <i class="bi bi-cash-coin text-success" style="font-size: 4rem;"></i>
+          </div>
+          <h4>اربح المزيد من المال</h4>
+          <p>سنمكّنك من خدمة عدد أكبر من العملاء دون الحاجة لتوسيع مستودعاتك، مع ضمان الدفع الآجل المرن لك.</p>
+        </div>
+      </div>
+      
+      <div class="col-12 col-md-4">
+        <div class="benefit-card">
+          <div class="mb-3">
+            <i class="bi bi-graph-up-arrow text-success" style="font-size: 4rem;"></i>
+          </div>
+          <h4>طوّر مشروعك التجاري</h4>
+          <p>زد من مبيعاتك عبر الوصول إلى المزيد من المنشآت، وقم بتسويق منتجاتك بأسلوب جذاب وفعّال. نجاحك يهمنا.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="h1 fw-bold mb-3">كيف يعمل النظام؟</h2>
+      <p class="lead text-muted">4 خطوات بسيطة للبدء في تنمية أعمالك</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="step-card">
+          <span class="step-number">1</span>
+          <div class="mb-3">
+            <i class="bi bi-cart-check text-success" style="font-size: 5rem;"></i>
+          </div>
+          <h4>المنشأة تطلب منتجاتك</h4>
+          <p>تستقبل طلب من منشأة عبر منصة المعتمد الرقمي</p>
+        </div>
+      </div>
+      
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="step-card">
+          <span class="step-number">2</span>
+          <div class="mb-3">
+            <i class="bi bi-box-seam text-success" style="font-size: 5rem;"></i>
+          </div>
+          <h4>أنت تُحضِّر الطلب</h4>
+          <p>ستتلقى إشعاراً فورياً للبدء في تجهيز المنتجات</p>
+        </div>
+      </div>
+      
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="step-card">
+          <span class="step-number">3</span>
+          <div class="mb-3">
+            <i class="bi bi-truck text-success" style="font-size: 5rem;"></i>
+          </div>
+          <h4>التوصيل السريع</h4>
+          <p>نضمن توصيل طلبك للمنشأة خلال 48 ساعة كحد أقصى</p>
+        </div>
+      </div>
+      
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="step-card">
+          <span class="step-number">4</span>
+          <div class="mb-3">
+            <i class="bi bi-graph-up text-success" style="font-size: 5rem;"></i>
+          </div>
+          <h4>شاهد مبيعاتك تنمو</h4>
+          <p>راقب مبيعاتك وتقييمات العملاء عبر لوحة التحكم الذكية</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial Section -->
+<section class="testimonial-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="h1 fw-bold mb-3">ماذا يقول شركاؤنا</h2>
+      <p class="lead text-muted">قصص نجاح حقيقية من موردينا</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-12 col-md-6">
+        <div class="testimonial-card">
+          <div class="quote">"</div>
+          <p>أُوصِي بشدة بالتعاون مع المعتمد الرقمي، للمساعدة في نمو وتطوير أعمالك. زادت مبيعاتنا بنسبة 180% خلال 6 أشهر فقط!</p>
+          <div class="author">
+            <div class="avatar-circle bg-success text-white" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border-radius: 50%;">
+              أح
+            </div>
+            <div class="author-info">
+              <strong>أحمد الغامدي</strong>
+              <small>مالك شركة الغامدي للمستلزمات</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-12 col-md-6">
+        <div class="testimonial-card">
+          <div class="quote">"</div>
+          <p>المنصة سهلة الاستخدام والدعم الفني ممتاز. أصبحنا نخدم أكثر من 50 منشأة شهرياً بكل سهولة ويسر. شكراً للمعتمد الرقمي!</p>
+          <div class="author">
+            <div class="avatar-circle bg-success text-white" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border-radius: 50%;">
+              فط
+            </div>
+            <div class="author-info">
+              <strong>فاطمة السالم</strong>
+              <small>مديرة مبيعات - شركة النور للتوريدات</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="h1 fw-bold mb-3">لديك أسئلة؟ سنجيبك عن كل شيء</h2>
+      <p class="lead text-muted">الأسئلة الأكثر شيوعاً حول الانضمام كمورد</p>
+    </div>
+    
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                لماذا أشترك في المعتمد الرقمي؟
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                المعتمد الرقمي يوفر لك وصولاً مباشراً لأكثر من 250+ منشأة خدمية (فنادق، مستشفيات، مراكز تجارية) تبحث عن منتجاتك. نحن نوفر لك منصة ذكية مدعومة بالذكاء الاصطناعي لإدارة طلباتك، دفع آجل مرن، ودعم فني على مدار الساعة.
+              </div>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                كيف أصبح شريكاً مع المعتمد الرقمي؟
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                التسجيل سهل جداً! املأ نموذج التسجيل أدناه، وسيتواصل معك فريقنا خلال 24 ساعة للتحقق من المستندات وإكمال عملية التفعيل. يمكنك البدء في استقبال الطلبات فوراً بعد التفعيل.
+              </div>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                ما هي المستندات المطلوبة؟
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                نحتاج فقط إلى: السجل التجاري، شهادة الزكاة والضريبة، IBAN حساب بنكي للشركة، وشهادات جودة المنتجات (SFDA/SASO). كل هذا يمكنك رفعه بسهولة عبر لوحة التحكم بعد التسجيل.
+              </div>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                لماذا تتقاضى المنصة عمولة؟
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                العمولة تغطي تكاليف التسويق، الدعم الفني، تطوير المنصة، ونظام الذكاء الاصطناعي الذي يساعدك في الوصول لعملاء أكثر. العمولة تنافسية جداً مقارنة بالمنافسين وتدفع فقط عند إتمام الطلب بنجاح.
+              </div>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                ماهي طريقة استلام المستحقات؟
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                نحن نقدم دفع أسبوعي مباشر إلى حسابك البنكي. يتم احتساب جميع الطلبات المكتملة خلال الأسبوع وتحويل المستحقات (بعد خصم العمولة) كل يوم أحد. يمكنك متابعة كل شيء من لوحة التحكم.
+              </div>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                هل يمكنني إيقاف النظام مؤقتاً إذا كنت مشغولاً؟
+              </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                بالتأكيد! لديك تحكم كامل. يمكنك إيقاف استقبال الطلبات مؤقتاً من لوحة التحكم في أي وقت، سواء لبضع ساعات أو أيام. كما يمكنك تحديد ساعات العمل المتاحة لك.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Registration Form Section -->
+<section id="register-form" class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8 col-xl-6">
+        <div class="card border-0 shadow-lg">
+          <div class="card-body p-5">
+            <div class="text-center mb-4">
+              <h2 class="h3 fw-bold mb-2">سجّل كمورد الآن</h2>
+              <p class="text-muted">املأ البيانات وسنتواصل معك خلال 24 ساعة</p>
+            </div>
+            
+            <form method="post" action="/form-ar">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label fw-semibold">اسم الشركة <span class="text-danger">*</span></label>
+                  <input type="text" name="company_name" class="form-control form-control-lg" placeholder="مثال: شركة النور للتوريدات" required>
+                </div>
+                
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">اسم المسؤول <span class="text-danger">*</span></label>
+                  <input type="text" name="name" class="form-control form-control-lg" placeholder="أحمد محمد" required>
+                </div>
+                
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">رقم الجوال <span class="text-danger">*</span></label>
+                  <input type="tel" name="phone" class="form-control form-control-lg" placeholder="05xxxxxxxx" required>
+                </div>
+                
+                <div class="col-12">
+                  <label class="form-label fw-semibold">البريد الإلكتروني <span class="text-danger">*</span></label>
+                  <input type="email" name="email" class="form-control form-control-lg" placeholder="info@company.com" required>
+                </div>
+                
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">المدينة <span class="text-danger">*</span></label>
+                  <select name="city" class="form-select form-select-lg" required>
+                    <option value="">اختر المدينة</option>
+                    <option value="riyadh">الرياض</option>
+                    <option value="jeddah">جدة</option>
+                    <option value="dammam">الدمام</option>
+                    <option value="mecca">مكة المكرمة</option>
+                    <option value="medina">المدينة المنورة</option>
+                    <option value="other">أخرى</option>
+                  </select>
+                </div>
+                
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">نوع المنتجات <span class="text-danger">*</span></label>
+                  <select name="product_type" class="form-select form-select-lg" required>
+                    <option value="">اختر النوع</option>
+                    <option value="cleaning">مستلزمات نظافة</option>
+                    <option value="personal">عناية شخصية</option>
+                    <option value="hospitality">مستلزمات ضيافة</option>
+                    <option value="all">جميع ما سبق</option>
+                  </select>
+                </div>
+                
+                <div class="col-12">
+                  <label class="form-label fw-semibold">رقم السجل التجاري (اختياري)</label>
+                  <input type="text" name="cr_number" class="form-control form-control-lg" placeholder="7xxxxxxxxxx">
+                </div>
+                
+                <div class="col-12">
+                  <label class="form-label fw-semibold">ملاحظات إضافية</label>
+                  <textarea name="note" class="form-control" rows="4" placeholder="أخبرنا المزيد عن منتجاتك وخدماتك..."></textarea>
+                </div>
+                
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="terms" required>
+                    <label class="form-check-label" for="terms">
+                      أوافق على <a href="#" class="text-success">الشروط والأحكام</a> و <a href="#" class="text-success">سياسة الخصوصية</a>
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="col-12">
+                  <button type="submit" class="btn btn-success btn-lg w-100">
+                    <i class="bi bi-send-fill"></i> إرسال الطلب
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <div class="text-center mt-4">
+          <p class="text-muted">
+            <i class="bi bi-shield-check text-success"></i>
+            بياناتك آمنة ومحمية بالكامل
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+  <div class="container">
+    <h2>انضم إلى أكثر من 80+ مورد ناجح</h2>
+    <p>ابدأ رحلتك نحو النجاح اليوم ودع أعمالك تنمو معنا</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="#register-form" class="btn btn-light btn-lg px-5">
+        <i class="bi bi-rocket-takeoff"></i> سجّل الآن
+      </a>
+      <a href="#contact" class="btn btn-outline-light btn-lg px-5">
+        <i class="bi bi-telephone"></i> تواصل معنا
+      </a>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="border-top py-5 bg-light">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-3">
+          <h5 class="fw-bold mb-3">
+            <img src="static/img/logo.png" alt="المعتمد الرقمي" height="40" class="mb-2">
+          </h5>
+          <p class="text-muted small">منصة سعودية رقمية B2B تربط المورّدين بالمنشآت الخدمية - دعم رؤية 2030 للتحول
+            الرقمي.</p>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5 class="fw-bold mb-3">روابط سريعة</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="price-ar.html" class="text-decoration-none">الباقات والأسعار</a></li>
+            <li class="mb-2"><a href="blog-ar.html" class="text-decoration-none">المدونة</a></li>
+            <li class="mb-2"><a href="facility-register.html" class="text-decoration-none">سجّل منشأتك</a></li>
+            <li class="mb-2"><a href="form-ar.html" class="text-decoration-none">سجّل كمورد</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5 class="fw-bold mb-3">خدماتنا</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="digital-menu-ar.html" class="text-decoration-none">كتالوج المنتجات</a></li>
+            <li class="mb-2"><a href="order-and-pay-ar.html" class="text-decoration-none">نظام الطلب الذكي</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none">التنبؤ بالاحتياج (AI)</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none">التحليلات والتقارير</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-12 col-md-3">
+        <h5 class="fw-bold mb-3">النشرة البريدية</h5>
+        <p class="text-muted small">اشترك ليصلك كل جديد عن تقنيات إدارة المنشآت</p>
+        <form action="#" class="mb-3">
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="بريدك الإلكتروني" aria-label="Email">
+            <button class="btn btn-primary" type="button"><i class="bi bi-send"></i></button>
+          </div>
+        </form>
+        <h5 class="fw-bold mb-3 mt-4">تواصل معنا</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-envelope"></i> info@almotamad.sa</li>
+          <li class="mb-2"><i class="bi bi-telephone"></i> +966 50 123 4567</li>
+          <li class="mb-2"><i class="bi bi-geo-alt"></i> الرياض، المملكة العربية السعودية</li>
+        </ul>
+        <div class="d-flex gap-3 mt-3">
+          <a href="https://www.instagram.com/almutmad.sa/" target="_blank" class="text-decoration-none fs-4"><i
+              class="bi bi-instagram"></i></a>
+          <a href="https://x.com/almotamad_sa" target="_blank" class="text-decoration-none fs-4"><i
+              class="bi bi-twitter-x"></i></a>
+          <a href="https://www.linkedin.com/company/almotamad-digital" target="_blank"
+            class="text-decoration-none fs-4"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="text-center text-muted">
+      <p class="mb-0">© 2025 المعتمد الرقمي — جميع الحقوق محفوظة | دعماً لرؤية المملكة 2030 🇸🇦</p>
+    </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/main.js"></script>
+  
+</body>
+
+</html>

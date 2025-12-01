@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الباقات - المعتمد الرقمي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            min-height: 100vh;
+            padding: 3rem 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .pricing-card.popular {
+            border: 3px solid #f59e0b;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+        }
+
+        .pricing-header {
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .pricing-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price .amount {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .pricing-price .currency {
+            font-size: 1.25rem;
+        }
+
+        .pricing-price .period {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .pricing-body {
+            padding: 2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2rem 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-item i {
+            color: #10b981;
+            font-size: 1.25rem;
+            width: 24px;
+        }
+
+        .feature-item span {
+            color: #4b5563;
+            font-size: 1rem;
+        }
+
+        .subscribe-btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .subscribe-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pricing-container">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-right"></i>
+            العودة للوحة التحكم
+        </a>
+
+        <div class="page-header">
+            <h1><i class="fas fa-crown"></i> اختر الباقة المناسبة لمنشأتك</h1>
+            <p>اشترك الآن واستمتع بجميع مميزات المنصة</p>
+        </div>
+
+        <div class="row" id="plansContainer">
+            <div class="col-12 text-center">
+                <div class="spinner-border text-light" role="status">
+                    <span class="visually-hidden">جاري التحميل...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load subscription plans
+        async function loadPlans() {
+            try {
+                const response = await fetch('/api/subscriptions/plans?type=facility');
+                const data = await response.json();
+
+                if (data.success) {
+                    displayPlans(data.data);
+                } else {
+                    showError('فشل تحميل الباقات');
+                }
+            } catch (error) {
+                console.error('Error loading plans:', error);
+                showError('حدث خطأ في تحميل الباقات');
+            }
+        }
+
+        function displayPlans(plans) {
+            const container = document.getElementById('plansContainer');
+
+            if (plans.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center text-white"><p>لا توجد باقات متاحة حالياً</p></div>';
+                return;
+            }
+
+            container.innerHTML = plans.map(plan => `
+                <div class="col-md-4">
+                    <div class="pricing-card ${plan.is_popular ? 'popular' : ''}">
+                        ${plan.is_popular ? '<div class="popular-badge"><i class="fas fa-star"></i> الأكثر شعبية</div>' : ''}
+                        
+                        <div class="pricing-header" style="background: linear-gradient(135deg, ${plan.color} 0%, ${plan.color}dd 100%);">
+                            <div class="pricing-icon">${plan.icon || '🏨'}</div>
+                            <h3>${plan.name_ar}</h3>
+                            <div class="pricing-price">
+                                <span class="amount">${Math.round(plan.price)}</span>
+                                <span class="currency">ر.س</span>
+                                <span class="period">/شهرياً</span>
+                            </div>
+                        </div>
+                        
+                        <div class="pricing-body">
+                            <ul class="feature-list">
+                                ${plan.features.map(feature => `
+                                    <li class="feature-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>${feature}</span>
+                                    </li>
+                                `).join('')}
+                                ${plan.max_branches ? `
+                                    <li class="feature-item">
+                                        <i class="fas fa-code-branch"></i>
+                                        <span>حتى ${plan.max_branches} فرع</span>
+                                    </li>
+                                ` : ''}
+                                ${plan.ai_predictions ? `
+                                    <li class="feature-item">
+                                        <i class="fas fa-brain"></i>
+                                        <span>التنبؤ الذكي</span>
+                                    </li>
+                                ` : ''}
+                                ${plan.priority_support ? `
+                                    <li class="feature-item">
+                                        <i class="fas fa-headset"></i>
+                                        <span>دعم أولوية</span>
+                                    </li>
+                                ` : ''}
+                            </ul>
+                            
+                            <button class="subscribe-btn" style="background: linear-gradient(135deg, ${plan.color} 0%, ${plan.color}dd 100%); color: white;" onclick="subscribe(${plan.id})">
+                                <i class="fas fa-check"></i> اشترك الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function subscribe(planId) {
+            const token = localStorage.getItem('token');
+
+            if (!token) {
+                alert('يجب تسجيل الدخول أولاً');
+                window.location.href = '/';
+                return;
+            }
+
+            if (!confirm('هل أنت متأكد من الاشتراك في هذه الباقة؟')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/subscriptions/subscribe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        plan_id: planId,
+                        payment_method: 'credit_card'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert(data.message);
+                    window.location.href = '/';
+                } else {
+                    alert(data.message || 'فشل الاشتراك');
+                }
+            } catch (error) {
+                console.error('Error subscribing:', error);
+                alert('حدث خطأ في عملية الاشتراك');
+            }
+        }
+
+        function showError(message) {
+            const container = document.getElementById('plansContainer');
+            container.innerHTML = `<div class="col-12 text-center text-white"><p>${message}</p></div>`;
+        }
+
+        // Load plans on page load
+        loadPlans();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - المعتمد الرقمي</title>
+    <link rel="icon" href="../static/admin/img/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/admin/css/admin.css">
+    <!-- TinyMCE -->
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <img src="../static/admin/img/logo.png" alt="المعتمد الرقمي"
+                style="height: 40px; margin-left: 10px; border-radius: 5px;">
+            <span>المعتمد الرقمي</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" class="nav-item" data-page="facilities">
+                <i class="fas fa-building"></i>
+                <span>المنشآت</span>
+            </a>
+            <a href="#" class="nav-item" data-page="suppliers">
+                <i class="fas fa-truck"></i>
+                <span>الموردين</span>
+            </a>
+            <a href="#" class="nav-item" data-page="articles">
+                <i class="fas fa-newspaper"></i>
+                <span>المقالات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="products">
+                <i class="fas fa-box"></i>
+                <span>المنتجات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="orders">
+                <i class="fas fa-shopping-cart"></i>
+                <span>الطلبات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="users">
+                <i class="fas fa-users"></i>
+                <span>المستخدمين</span>
+            </a>
+            <a href="#" class="nav-item" data-page="categories">
+                <i class="fas fa-tags"></i>
+                <span>الفئات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="reports">
+                <i class="fas fa-chart-line"></i>
+                <span>التقارير</span>
+            </a>
+            <a href="#" class="nav-item" data-page="pricing">
+                <i class="fas fa-dollar-sign"></i>
+                <span>خطط الأسعار</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+            </a>
+
+            <!-- CMS Section -->
+            <div class="nav-divider"></div>
+            <div class="nav-section-title">إدارة المحتوى (CMS)</div>
+            <a href="/cms/content" class="nav-item cms-link">
+                <i class="fas fa-file-alt"></i>
+                <span>كتل المحتوى</span>
+            </a>
+            <a href="/cms/seo" class="nav-item cms-link">
+                <i class="fas fa-search"></i>
+                <span>SEO</span>
+            </a>
+            <a href="/cms/navigation" class="nav-item cms-link">
+                <i class="fas fa-bars"></i>
+                <span>القوائم</span>
+            </a>
+            <a href="/cms/requests" class="nav-item cms-link">
+                <i class="fas fa-inbox"></i>
+                <span>طلبات التسجيل</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <button class="toggle-sidebar" id="toggleSidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="بحث..." id="globalSearch">
+            </div>
+
+            <div class="top-bar-actions">
+                <button class="icon-btn" id="notificationsBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">5</span>
+                </button>
+
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=6366f1&color=fff" alt="User"
+                        class="user-avatar">
+                    <span class="user-name" id="userName">مدير النظام</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area" id="contentArea">
+            <!-- محتوى الصفحة سيتم تحميله هنا -->
+        </div>
+
+        <!-- Notifications Panel -->
+        <div class="notifications-panel" id="notificationsPanel">
+            <div class="notifications-header">
+                <h3>الإشعارات</h3>
+                <button class="btn btn-sm" onclick="markAllAsRead()">تحديد الكل كمقروء</button>
+            </div>
+            <div class="notifications-list" id="notificationsList">
+                <div class="notification-item unread">
+                    <i class="fas fa-shopping-cart notification-icon"></i>
+                    <div class="notification-content">
+                        <p class="notification-text">طلب جديد #1234</p>
+                        <span class="notification-time">منذ 5 دقائق</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content login-modal">
+            <div class="login-header">
+                <img src="../static/admin/img/logo.png" alt="المعتمد الرقمي" style="height: 60px; margin-bottom: 15px;">
+                <h2>تسجيل الدخول</h2>
+                <p>مرحباً بك في لوحة التحكم - المعتمد الرقمي</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> اسم المستخدم</label>
+                    <input type="text" id="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> دخول
+                </button>
+
+                <div class="alert" id="loginAlert" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Pricing Plan -->
+    <div class="modal" id="planModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="planModalTitle">إضافة باقة جديدة</h2>
+                <button class="close-modal" onclick="closePlanModal()">&times;</button>
+            </div>
+            <form id="planForm" onsubmit="savePlan(event)">
+                <input type="hidden" id="planId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم بالعربية *</label>
+                        <input type="text" id="planNameAr" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الاسم بالإنجليزية *</label>
+                        <input type="text" id="planName" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الرمز (Slug) *</label>
+                    <input type="text" id="planSlug" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>السعر *</label>
+                        <input type="number" id="planPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الفترة</label>
+                        <select id="planPeriod">
+                            <option value="شهرياً">شهرياً</option>
+                            <option value="سنوياً">سنوياً</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الوصف بالعربية</label>
+                        <textarea id="planDescAr" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف بالإنجليزية</label>
+                        <textarea id="planDesc" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الميزات (كل ميزة في سطر)</label>
+                    <textarea id="planFeatures" rows="5" placeholder="ميزة 1&#10;ميزة 2&#10;ميزة 3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الأيقونة</label>
+                        <input type="text" id="planIcon" placeholder="📦">
+                    </div>
+                    <div class="form-group">
+                        <label>اللون</label>
+                        <input type="color" id="planColor" value="#3b82f6">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="planPopular">
+                            الأكثر شعبية
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>الترتيب</label>
+                        <input type="number" id="planOrder" value="0">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closePlanModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Settings -->
+    <div class="modal" id="settingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="settingModalTitle">إضافة إعداد جديد</h2>
+                <button class="close-modal" onclick="closeSettingModal()">&times;</button>
+            </div>
+            <form id="settingForm" onsubmit="saveSetting(event)">
+                <input type="hidden" id="settingId">
+
+                <div class="form-group">
+                    <label>المفتاح (Key) *</label>
+                    <input type="text" id="settingKey" required>
+                </div>
+
+                <div class="form-group">
+                    <label>القيمة *</label>
+                    <textarea id="settingValue" rows="3" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>القسم</label>
+                        <select id="settingSection">
+                            <option value="general">عام</option>
+                            <option value="hero">القسم الرئيسي</option>
+                            <option value="stats">الإحصائيات</option>
+                            <option value="contact">الاتصال</option>
+                            <option value="social">التواصل الاجتماعي</option>
+                            <option value="products">المنتجات</option>
+                            <option value="footer">التذييل</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>النوع</label>
+                        <select id="settingType">
+                            <option value="text">نص</option>
+                            <option value="image">صورة</option>
+                            <option value="number">رقم</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <input type="text" id="settingDescription">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeSettingModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Article -->
+    <div class="modal" id="articleModal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2 id="articleModalTitle">إضافة مقال جديد</h2>
+                <button class="close-modal" onclick="closeArticleModal()">&times;</button>
+            </div>
+            <form id="articleForm" onsubmit="saveArticle(event)">
+                <input type="hidden" id="articleId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>العنوان بالعربية *</label>
+                        <input type="text" id="articleTitleAr" required>
+                    </div>
+                    <div class="form-group">
+                        <label>العنوان بالإنجليزية *</label>
+                        <input type="text" id="articleTitle" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الرمز (Slug) *</label>
+                    <input type="text" id="articleSlug" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>القسم *</label>
+                        <select id="articleCategory" required>
+                            <option value="">اختر القسم...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الحالة *</label>
+                        <select id="articleStatus" required>
+                            <option value="draft">مسودة</option>
+                            <option value="published">منشور</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الملخص بالعربية</label>
+                    <textarea id="articleExcerptAr" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>الملخص بالإنجليزية</label>
+                    <textarea id="articleExcerpt" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>المحتوى بالعربية *</label>
+                    <textarea id="articleContentAr" rows="8" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>المحتوى بالإنجليزية *</label>
+                    <textarea id="articleContent" rows="8" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>صورة المقال</label>
+                    <div class="image-upload-container" onclick="document.getElementById('articleImageFile').click()">
+                        <input type="file" id="articleImageFile" accept="image/*" style="display: none;">
+                        <p>انقر أو اسحب الصورة هنا</p>
+                        <small>PNG, JPG, GIF, WEBP (حد أقصى 5 ميجابايت)</small>
+                    </div>
+                    <div id="articleImagePreview" class="image-preview"></div>
+                    <label style="margin-top: 10px;">أو أدخل رابط الصورة</label>
+                    <input type="url" id="articleImage" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="form-group">
+                    <label>الكاتب</label>
+                    <input type="text" id="articleAuthor" value="فريق المعتمد الرقمي">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeArticleModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Product -->
+    <div class="modal" id="productModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 id="productModalTitle">إضافة منتج جديد</h2>
+                <button class="close-modal" onclick="closeProductModal()">&times;</button>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="productId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم بالعربية *</label>
+                        <input type="text" id="productNameAr" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الاسم بالإنجليزية *</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الرمز (Slug) *</label>
+                    <input type="text" id="productSlug" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>السعر *</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>سعر التخفيض</label>
+                        <input type="number" id="productDiscountPrice" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الوصف بالعربية</label>
+                    <textarea id="productDescAr" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>الوصف بالإنجليزية</label>
+                    <textarea id="productDesc" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الفئة *</label>
+                        <select id="productCategory" required>
+                            <option value="pos">نقاط البيع</option>
+                            <option value="digital_menu">المنيو الديجيتال</option>
+                            <option value="order_pay">الطلب والدفع</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الكمية المتاحة</label>
+                        <input type="number" id="productStock" value="999">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>صورة المنتج</label>
+                    <div class="image-upload-container" onclick="document.getElementById('productImageFile').click()">
+                        <input type="file" id="productImageFile" accept="image/*" style="display: none;">
+                        <p>انقر أو اسحب الصورة هنا</p>
+                        <small>PNG, JPG, GIF, WEBP (حد أقصى 5 ميجابايت)</small>
+                    </div>
+                    <div id="productImagePreview" class="image-preview"></div>
+                    <label style="margin-top: 10px;">أو أدخل رابط الصورة</label>
+                    <input type="url" id="productImage" placeholder="https://example.com/product.jpg">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="productFeatured">
+                            منتج مميز
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>الترتيب</label>
+                        <input type="number" id="productOrder" value="0">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Category -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="categoryModalTitle">إضافة فئة جديدة</h2>
+                <button class="close-modal" onclick="closeCategoryModal()">&times;</button>
+            </div>
+            <form id="categoryForm" onsubmit="saveCategory(event)">
+                <input type="hidden" id="categoryId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم بالعربية *</label>
+                        <input type="text" id="categoryNameAr" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الاسم بالإنجليزية *</label>
+                        <input type="text" id="categoryName" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الرمز (Slug) *</label>
+                    <input type="text" id="categorySlug" required>
+                </div>
+
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="categoryDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الأيقونة</label>
+                        <input type="text" id="categoryIcon" placeholder="📰">
+                    </div>
+                    <div class="form-group">
+                        <label>اللون</label>
+                        <input type="color" id="categoryColor" value="#3b82f6">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الترتيب</label>
+                    <input type="number" id="categoryOrder" value="0">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeCategoryModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing User -->
+    <div class="modal" id="userModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="userModalTitle">إضافة مستخدم جديد</h2>
+                <button class="close-modal" onclick="closeUserModal()">&times;</button>
+            </div>
+            <form id="userForm" onsubmit="saveUser(event)">
+                <input type="hidden" id="userId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم المستخدم *</label>
+                        <input type="text" id="userUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني *</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                </div>
+
+                <div class="form-row" id="passwordFields">
+                    <div class="form-group">
+                        <label>كلمة المرور *</label>
+                        <input type="password" id="userPassword">
+                    </div>
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور *</label>
+                        <input type="password" id="userPasswordConfirm">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="userFullName">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="userPhone">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الدور *</label>
+                    <select id="userRole" required>
+                        <option value="user">مستخدم عادي</option>
+                        <option value="editor">محرر</option>
+                        <option value="admin">مدير</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="permissionsGroup">
+                    <label>الصلاحيات الإضافية</label>
+                    <div class="permissions-grid"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8f9fa; padding: 10px; border-radius: 6px;">
+                        <label><input type="checkbox" value="manage_orders"> إدارة الطلبات</label>
+                        <label><input type="checkbox" value="manage_products"> إدارة المنتجات</label>
+                        <label><input type="checkbox" value="manage_users"> إدارة المستخدمين</label>
+                        <label><input type="checkbox" value="manage_content"> إدارة المحتوى</label>
+                        <label><input type="checkbox" value="view_reports"> عرض التقارير</label>
+                        <label><input type="checkbox" value="manage_settings"> الإعدادات</label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="capabilitiesGroup" style="display:none;">
+                    <label>ميزات المنشأة/المورد</label>
+                    <div class="capabilities-grid"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #e3f2fd; padding: 10px; border-radius: 6px;">
+                        <label><input type="checkbox" value="inventory_management"> إدارة المخزون</label>
+                        <label><input type="checkbox" value="ai_predictions"> التنبؤ الذكي</label>
+                        <label><input type="checkbox" value="marketplace_access"> المتجر</label>
+                        <label><input type="checkbox" value="employee_management"> الموظفين</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="userActive" checked>
+                        حساب نشط
+                    </label>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeUserModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .modal form {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="url"],
+        .form-group input[type="color"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-group input[type="checkbox"] {
+            margin-left: 5px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .image-upload-container {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .image-upload-container:hover {
+            border-color: var(--primary);
+            background: #f8f9fa;
+        }
+
+        .image-upload-container.dragover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+
+        .image-preview {
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-preview .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-progress {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+    </style>
+
+    <script src="../static/admin/js/admin.js"></script>
+</body>
+
+</html>
